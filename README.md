@@ -35,7 +35,7 @@ For a single-line record, put the description and date in a dated row. This work
 
 Use `cvsection` for a short section you want to keep together. Use `cvsection*` for a list that should begin in the space available and continue onto later pages. Within either section, `\cvsubheading{Doctoral supervision}` starts a named group. The [faculty starter](examples/faculty.tex) illustrates grouped publications and supervision.
 
-For a résumé, place `\cvcompactlayout` before `\begin{document}` to reduce type size and spacing. Use `\cvcontactline{...}` below the name for a centered line of contact information. Each option can be used independently.
+For a résumé, place `\cvcompactlayout` before `\begin{document}` to use 10.5-point body text, a narrower section-label column, and tighter spacing between entries. Use `\cvcontactline{...}` below the name for a centered line of contact information. Each option can be used independently.
 
 ## Publications
 

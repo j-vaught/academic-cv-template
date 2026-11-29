@@ -106,8 +106,8 @@
 \newcommand{\CVSectionList}[2]{%
     \CVTags{\CVSectionTags}%
     \begin{list}{}{%
-      \setlength{\leftmargin}{106.95bp}%
-      \setlength{\labelwidth}{102.95bp}%
+      \setlength{\leftmargin}{\ifCVCompactLayout 84bp\else 106.95bp\fi}%
+      \setlength{\labelwidth}{\dimexpr\leftmargin-4bp\relax}%
       \setlength{\labelsep}{4bp}%
       \setlength{\topsep}{0pt}%
       \setlength{\partopsep}{0pt}%
@@ -122,7 +122,7 @@
     \end{list}%
 }
 \newcommand{\CVSection}[2]{%
-  \par\addvspace{9bp}%
+  \par\addvspace{\ifCVCompactLayout 6bp\else 9bp\fi}%
   \setbox\CVSectionBox=\vbox{\CVSectionList{#1}{#2}}%
   \nointerlineskip
   \ifdim\dimexpr\ht\CVSectionBox+\dp\CVSectionBox\relax>\textheight
@@ -136,7 +136,7 @@
 % Long lists can use cvsection* to flow across pages and fill the space left
 % by preceding sections. Keep the heading attached to the first entry.
 \newcommand{\CVFlowSection}[2]{%
-  \par\addvspace{9bp}%
+  \par\addvspace{\ifCVCompactLayout 6bp\else 9bp\fi}%
   \CVSectionList{#1}{#2}%
   \par
 }
@@ -148,7 +148,7 @@
 }
 \NewDocumentCommand{\CVGap}{o}{%
   \par\addvspace{\IfNoValueTF{#1}{%
-    \ifCVCompactLayout 4bp\else 8bp\fi
+    \ifCVCompactLayout 3bp\else 8bp\fi
   }{#1}}%
 }
 
