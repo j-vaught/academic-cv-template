@@ -22,5 +22,6 @@ Add `@article`, `@inproceedings`, or other published records to the bibliography
 
 ## Build
 
-Install a TeX distribution with LuaLaTeX, BibTeX, `latexmk`, and TeX Gyre Termes. Keep the three bundled font files beside `main.tex`. 
-The output is `letter.pdf`. In an editor, choose `main.tex` as the root and build with `latexmk`. The included `.latexmkrc` selects LuaLaTeX. LuaLaTeX uses the same three font faces as the letter design, with TeX Gyre Termes for missing glyphs.
+Install a TeX distribution with LuaLaTeX, BibTeX, `latexmk`, and TeX Gyre Termes. Run `make` to build `letter.pdf`. In an editor, choose `main.tex` as the root and build with `latexmk`. The included `.latexmkrc` selects LuaLaTeX.
+
+The bundled typefaces are in [fonts/](fonts/). LuaLaTeX uses TeX Gyre Termes for missing glyphs. The LaTeX and BibTeX styles are in [template/](template/).

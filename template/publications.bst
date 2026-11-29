@@ -1,4 +1,4 @@
-% Emit records for cv-publications.sty. With no SORT, \nocite{*} keeps file order.
+% Emit records for the academic CV template. With no SORT, \nocite{*} keeps file order.
 ENTRY
   { author title year journal journaltitle booktitle volume number pages eid
     publisher note doi url }
