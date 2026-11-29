@@ -1,0 +1,102 @@
+% !TeX program = lualatex
+% Build from the repository root. Replace the fictional entries with your own.
+\ifdefined\luatexversion
+  \ifdefined\CVPrintLayout\else
+    \DocumentMetadata{lang=en-US,pdfstandard=ua-2,tagging=on}
+    \def\CVTaggedBuild{}
+  \fi
+\fi
+\documentclass[letterpaper]{article}
+\usepackage{template/academic-cv}
+
+% Match the name in your BibTeX author field to highlight it in publications.
+\cvname{Alex}{Morgan}
+\cvbibliographyfile{examples/faculty}
+\hypersetup{pdftitle={\CVName{} — Academic CV},pdfauthor={\CVName},pdfdisplaydoctitle=true}
+
+\begin{document}
+\thispagestyle{cvopening}
+\CVContact
+  {Example State University \\
+   Department of Civil Engineering \\
+   100 University Way, Example City, MA 00000}
+  {\cvemail{alex.morgan@example.org} \\
+   (202) 555-0138 \\
+   \cvweb{example.org/alex-morgan}}
+
+\begin{cvsection}{Academic Appointments}
+\cvposition
+  {2021-08}{present}{Assistant Professor of Civil Engineering}
+  {Example State University}{Example City, MA}{}
+
+\cvposition
+  {2018-09}{2021-07}{Postdoctoral Research Fellow}
+  {Example Institute of Technology}{Example City, NY}{}
+\end{cvsection}
+
+\begin{cvsection}{Education}
+\cvdegree[advisors={Valerie Reyes}]
+  {2018}{Ph.D. in Civil Engineering}
+  {Example Technical University}{Example City, IL}
+
+\cvdegree
+  {2013}{B.S. in Civil Engineering}
+  {Example State University}{Example City, MA}
+\end{cvsection}
+
+\begin{cvsection}{Research Interests}
+\cvinterest{Bridge monitoring, field measurement, and vibration-based damage detection.}
+\end{cvsection}
+
+% The starred environment lets a growing list continue across page breaks.
+% Assign categories with cvgroup in examples/faculty.bib.
+\begin{cvsection*}{Publications}
+\cvsubheading{Journal articles}
+\cvpapers{journals}
+
+\cvsubheading{Conference proceedings}
+\cvpapers{proceedings}
+
+\cvsubheading{Manuscripts}
+\cvpapers{manuscripts}
+\end{cvsection*}
+
+\begin{cvsection}{Grants}
+\cvgrant[year=2025, issuer=Example State Research Fund]
+  {Field Monitoring of Rural Bridges}
+  {Principal investigator. Awarded \$80,000 for field measurements and sensor calibration.}
+
+\cvgrant[year=2023, issuer=Example State University]
+  {Field Methods for Structural Engineering}
+  {Co-investigator. Awarded \$15,000 to develop an undergraduate bridge inspection lab.}
+\end{cvsection}
+
+\begin{cvsection}{Teaching}
+\cvdated{\textbf{Structural Dynamics (CE 455)}, Instructor}
+  {\cvdate{Fall 2025}}
+\cvdated{\textbf{Mechanics of Materials (CE 210)}, Instructor}
+  {\cvdate{Spring 2025}}
+\end{cvsection}
+
+\begin{cvsection}{Student Advising}
+\cvstudentgroup{Doctoral students}
+\cvstudent{Jamie Park}{2023}{present}
+
+\cvstudentgroup{Master's students}
+\cvstudent{Avery Brooks}{2022}{2024}
+\end{cvsection}
+
+\begin{cvsection}{Invited Talks}
+\cvdated{\textbf{Field Measurements for Bridge Maintenance}, Example State Transportation Seminar}
+  {\cvdate{2025-09}}
+\cvdated{\textbf{Sensor Placement on Short-Span Bridges}, Example Institute of Technology}
+  {\cvdate{2024-10}}
+\end{cvsection}
+
+\begin{cvsection}{Service}
+\cvdated{\textbf{Undergraduate Curriculum Committee}, Member}
+  {\cvdates{2024}{present}}
+\cvdated{\textbf{Example Structural Monitoring Symposium}, Session Chair}
+  {\cvdate{2023}}
+\end{cvsection}
+\end{document}

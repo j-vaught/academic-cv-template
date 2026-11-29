@@ -1,0 +1,58 @@
+% !TeX program = lualatex
+% Build from the repository root. Replace the fictional entries with your own.
+\ifdefined\luatexversion
+  \ifdefined\CVPrintLayout\else
+    \DocumentMetadata{lang=en-US,pdfstandard=ua-2,tagging=on}
+    \def\CVTaggedBuild{}
+  \fi
+\fi
+\documentclass[letterpaper]{article}
+\usepackage{template/academic-cv}
+
+\cvname{Jordan}{Rivera}
+\cvcompactlayout
+\cvnobibliography
+\hypersetup{pdftitle={\CVName{} — Engineering Résumé},pdfauthor={\CVName},pdfdisplaydoctitle=true}
+
+\begin{document}
+\thispagestyle{cvopening}
+\cvcontactline{Example City, MA \enspace\textbullet\enspace
+  (202) 555-0146 \enspace\textbullet\enspace
+  \cvemail{jordan.rivera@example.org} \enspace\textbullet\enspace
+  \cvweb{example.org/jordan-rivera}}
+
+\begin{cvsection}{Objective}
+\cvtext{Mechanical engineer seeking a manufacturing role focused on fixture design and process improvement.}
+\end{cvsection}
+
+\begin{cvsection}{Experience}
+\cvposition
+  {2024-06}{present}{Manufacturing Engineer}
+  {Example Precision Works}{Example City, MA}{
+    \item Redesigned an assembly fixture to reduce setup time from 20 to 12 minutes.
+    \item Developed inspection instructions for three machined parts and trained production operators.
+  }
+
+\cvposition
+  {2023-05}{2023-08}{Mechanical Engineering Intern}
+  {Example Process Equipment}{Example City, RI}{
+    \item Prepared fabrication drawings for sheet-metal guards and checked prototype fit on the production line.
+  }
+\end{cvsection}
+
+\begin{cvsection}{Projects}
+\cvdated{\textbf{Pump test fixture}}{\cvdate{2024}}
+\cvtext{Designed a modular fixture to hold three pump sizes and verified repeatability across five mounting cycles.}
+\end{cvsection}
+
+\begin{cvsection}{Education}
+\cvdegree
+  {2024-05}{B.S. in Mechanical Engineering}
+  {Example Technical University}{Example City, MA}
+\end{cvsection}
+
+\begin{cvsection}{Skills}
+\cvskill{Design}{SolidWorks, fabrication drawings, tolerance analysis}
+\cvskill{Manufacturing}{Fixture design, process documentation, dimensional inspection}
+\end{cvsection}
+\end{document}

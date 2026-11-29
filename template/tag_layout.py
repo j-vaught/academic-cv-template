@@ -141,10 +141,18 @@ def combine_page(printed, tagged, reader, writer):
         {name: Font(face) for name, face in page["/Resources"]["/Font"].items()}
         for page in (printed, tagged)
     )
-    if print_fonts.keys() != tag_fonts.keys() or any(
-        face.family != tag_fonts[name].family for name, face in print_fonts.items()
-    ):
-        raise ValueError("Font resources differ between builds")
+    # LuaTeX assigns resource names as fonts are encountered. Tagging can
+    # change that order, so match distinct font families instead of /F numbers.
+    tag_names = {}
+    for name, font in tag_fonts.items():
+        if font.family in tag_names:
+            raise ValueError("Ambiguous font family in tagged build")
+        tag_names[font.family] = name
+    if len({font.family for font in print_fonts.values()}) != len(print_fonts):
+        raise ValueError("Ambiguous font family in print build")
+    if {font.family for font in print_fonts.values()} != set(tag_names):
+        raise ValueError("Font families differ between builds")
+    names = {name: tag_names[font.family] for name, font in print_fonts.items()}
 
     glyphs = iter(tagged_glyphs(tagged, writer))
     marked = next(glyphs, None)
@@ -156,6 +164,7 @@ def combine_page(printed, tagged, reader, writer):
         if op != b"TJ":
             if op == b"Tf":
                 face = tuple(args)
+                args = [names[face[0]], face[1]]
             if op == b"f":
                 page.select(ARTIFACT)
             page.emit(args, op)
@@ -172,16 +181,16 @@ def combine_page(printed, tagged, reader, writer):
                 page.select(mark)
                 character, width = tag_fonts[tag_face[0]].metrics(code)
                 marked = next(glyphs, None)
-                if tag_face == face and code == item:
-                    if print_fonts[face[0]].metrics(item) != (character, width):
-                        raise ValueError(
-                            "Glyph mapping or width differs between builds"
-                        )
+                if (
+                    tag_face[0] == names[face[0]]
+                    and tag_face[1] == face[1]
+                    and print_fonts[face[0]].metrics(item) == (character, width)
+                ):
                     page.text.append(ByteStringObject(code))
                     break
                 if character != " ":
                     raise ValueError("The printed text differs between builds")
-                page.space(face, tag_face, code, width)
+                page.space((names[face[0]], face[1]), tag_face, code, width)
             else:
                 raise ValueError("Extra text in the print build")
     if marked is not None:

@@ -1,7 +1,7 @@
 % Emit records for the academic CV template. With no SORT, \nocite{*} keeps file order.
 ENTRY
   { author title year journal journaltitle booktitle volume number pages eid
-    publisher note doi url }
+    publisher note doi url cvgroup }
   {} {}
 
 INTEGERS { i author.count j }
@@ -66,7 +66,10 @@ FUNCTION {doi.id}
 }
 
 FUNCTION {paper}
-{ type$ "unpublished" = { "manuscripts" } { "published" } if$
+{ cvgroup empty$
+    { type$ "unpublished" = { "manuscripts" } { "published" } if$ }
+    { cvgroup }
+  if$
   "\CVBibRecord{" swap$ * "}{" * cite$ * "}{" * write$
   author empty$
     { "Missing author in " cite$ * warning$ "" }

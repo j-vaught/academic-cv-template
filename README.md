@@ -1,29 +1,50 @@
 # Academic CV Template
 
-A US Letter LaTeX CV with a centered name, a ruled header, and separate columns for office address and contact information.
-[Preview the letter-size CV](letter.pdf) · [Download the latest release](https://github.com/j-vaught/academic-cv-template/releases/latest)
+An editable US Letter CV with a centered name, ruled header, and section names in the left margin. Each starter uses the same typefaces and layout package.
 
-## Make it yours
-Choose **Use this template** on GitHub or download the source archive from a release. Edit [main.tex](main.tex) to replace John Doe’s name, office address, and contact details. Each entry is a single LaTeX command. Copy an entry to add another, move its full command to reorder it, or remove an entire `cvsection` you do not need. The file [references.bib](references.bib) holds the publications and manuscripts.
+## Choose a starting point
+
+| For a reader evaluating | Start with | From the repository root | Output |
+| --- | --- | --- | --- |
+| Education, research experience, and teaching | [Graduate CV](main.tex) and [papers](references.bib) | `make` | [letter.pdf](letter.pdf) |
+| Appointments, publications, funding, and supervision | [Faculty CV](examples/faculty.tex) and [papers](examples/faculty.bib) | `make faculty` | [faculty.pdf](faculty.pdf) |
+| Work history, projects, and technical skills | [Engineering résumé](examples/industry.tex) | `make industry` | [industry.pdf](industry.pdf) |
+
+
+## Make your first edit
+
+Download the source for the branch you want to use. Open the starter in the table, change the name in `\cvname`, and replace the contact details immediately after `\begin{document}`. Copy one education or experience entry and replace its fields. Delete any `cvsection` blocks you do not need. Run the corresponding build command from the folder containing the Makefile.
+
+For appointments with descriptions, enter each contribution as an `\item`. Dates accept a year, a month such as `2023-09`, an academic term such as `Fall 2024`, or `present` for an ongoing position.
 
 ```tex
 \cvposition[advisor=Dr. Mira Ellis]
   {2023-09}{present}{Graduate Research Assistant}
   {Building Energy Laboratory}{Example University}{
-    \item Measure heat loss from a thermal storage tank.
+    \item Measured heat loss from a thermal storage tank.
   }
 ```
 
-Enter dates as a year, `YYYY-MM`, or an academic term such as `Fall 2024`. Enter `present` for a current role. The template abbreviates months and prints `Pres.` automatically. 
+For a single-line record, put the description and date in a dated row. This works for courses, committee roles, honors, and qualifications.
 
-## Papers
+```tex
+\cvdated{Undergraduate Curriculum Committee, member}{\cvdates{2024}{present}}
+```
 
-Add `@article`, `@inproceedings`, or other published records to the bibliography. Use `@unpublished` for manuscripts. List authors as `Family, Given` and separate them with `and`. The template prints initials and highlights the name set with `\cvname`. Papers appear in bibliography-file order within their sections. To choose a subset or a different order, pass the keys to the section command, for example `\cvpapers[Doe2025HeatLoss]{published}`.
+## Adapting the layout
 
-## Build
+Use `cvsection` for a short section you want to keep together. Use `cvsection*` for a list that should begin in the space available and continue onto later pages. Within either section, `\cvsubheading{Doctoral supervision}` starts a named group. The [faculty starter](examples/faculty.tex) illustrates grouped publications and supervision.
 
-Install a TeX distribution with LuaLaTeX, BibTeX, `latexmk`, and TeX Gyre Termes. Install `uv`, then run `make` to build the tagged `letter.pdf` with the original print layout. In an editor, choose `main.tex` as the root and build with `latexmk`. The included `.latexmkrc` selects LuaLaTeX.
+For a résumé, place `\cvcompactlayout` before `\begin{document}` to reduce type size and spacing. Use `\cvcontactline{...}` below the name for a centered line of contact information. Each option can be used independently.
 
-Each section gets a bookmark. Headings, lists, and links follow the source reading order, and screen readers skip decorative rules and running page numbers. To check the PDF, run `verapdf --flavour ua2 letter.pdf`. XeTeX provides an untagged editor preview.
+## Publications
 
-The bundled typefaces are in [fonts/](fonts/). LuaLaTeX uses TeX Gyre Termes for missing glyphs. The LaTeX and BibTeX styles are in [template/](template/).
+If your existing CV already has formatted citations, put each one in its own `\cvtext{...}` inside a `cvsection*`. This preserves the author order and annotations while you migrate. Use BibTeX when you want the template to format bibliographic fields for you.
+
+Enter each paper once in the starter's bibliography. Authors use `Family, Given` with `and` between authors. The template abbreviates given names and highlights the author set with `\cvname`. By default, `\cvpapers{manuscripts}` prints unpublished records and `\cvpapers{published}` prints the other records. Each list follows the order in the bibliography file.
+
+To put a record in a different list, add a field such as `cvgroup = {journals}` or `cvgroup = {preprints}` and print that list with `\cvpapers{journals}` or `\cvpapers{preprints}`. For a selection or a different order, pass the keys, as in `\cvpapers[Doe2025HeatLoss]{published}`. A document with its own bibliography can set `\cvbibliographyfile{examples/faculty}` in the preamble. For a document without papers, use `\cvnobibliography`.
+
+## Build requirements
+
+Install a TeX distribution with LuaLaTeX, BibTeX, `latexmk`, and TeX Gyre Termes, plus `make` and `uv`. Keep the [fonts](fonts/) and [template](template/) folders beside the Makefile. The build produces a tagged PDF. To check a finished file, run `verapdf --flavour ua2 letter.pdf`, substituting the filename of the starter you built.
