@@ -1,0 +1,79 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mitcv}[2026/11/29 MIT sample CV layout]
+\RequirePackage[margin=0pt]{geometry}
+\RequirePackage{fontspec}
+\setmainfont{ClaudioSourceTimes-Regular.otf}[
+ BoldFont=ClaudioSourceTimes-Bold.otf,ItalicFont=ClaudioSourceTimes-Italic.otf]
+\RequirePackage{eso-pic}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\definecolor{CVInk}{rgb}{0.1366903186,0.1219501048,0.1252918243}
+\AtBeginDvi{\special{dvipdfmx:config d 5}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+% Both sizes retain the same horizontal layout and undistorted font sizes.
+\newif\ifCVLetter
+\ifdim\paperheight<900bp\relax\CVLettertrue\fi
+\def\CVScale{1.9805528723}\def\CVOffsetX{0}\def\CVOffsetY{0}
+\newcommand{\CVFontR}{\mdseries\upshape}
+\newcommand{\CVFontB}{\bfseries\upshape}
+\newcommand{\CVFontI}{\mdseries\itshape}
+\newcommand{\CVGlyph}[2]{\rlap{\kern#1bp\hbox{\color{black}\color{CVInk}#2}}}
+\newcommand{\CVText}[5]{%
+ \put(#1,-#2){\makebox[0pt][l]{\color{CVInk}%
+ \fontsize{#3bp}{#3bp}\selectfont\csname CVFont#4\endcsname#5}}}
+\newcommand{\CVPlain}[5]{%
+ \CVText{#1}{#2}{#3}{#4}{#5}}
+\newcommand{\CVCenter}[5]{%
+ \put(#1,-#2){\makebox[0pt][c]{\color{CVInk}%
+ \fontsize{#3bp}{#3bp}\selectfont\csname CVFont#4\endcsname#5}}}
+\newcommand{\CVRight}[5]{%
+ \put(#1,-#2){\makebox[0pt][r]{\color{CVInk}%
+ \fontsize{#3bp}{#3bp}\selectfont\csname CVFont#4\endcsname#5}}}
+\newcommand{\CVRule}[3]{\put(#1,-#2){\special{pdf:literal q
+ 0.1366903186 0.1219501048 0.1252918243 RG 1 w 0 0 m #3 0 l S Q}}}
+\newcommand{\CVLine}[2]{%
+ \def\CVInput{#2}\CVDrawLine{#1}}
+\newcommand{\CVDrawLine}[1]{%
+ \expandafter\ifx\csname CVOriginal@#1\endcsname\CVInput
+  \csname CVExact@#1\endcsname
+ \else
+  \csname CVFallback@#1\endcsname{\CVInput}%
+ \fi}
+\makeatother
+\input{layout.tex}
+\makeatletter
+% Store the readable text once; the Letter layout reuses it across five pages.
+\newcommand{\CVSaveLine}[2]{\expandafter\gdef\csname CVUser@#1\endcsname{#2}}
+\newcommand{\CVStoredLine}[1]{%
+ \expandafter\let\expandafter\CVInput\csname CVUser@#1\endcsname
+ \CVDrawLine{#1}}
+\newcommand{\CVLetterLine}[2]{%
+ \put(0,#2){\begin{picture}(0,0)\CVStoredLine{#1}\end{picture}}}
+\newcommand{\CVLetterPage}[2]{%
+ \AddToShipoutPictureFG*{\AtPageUpperLeft{\setlength{\unitlength}{1bp}%
+  \scalebox{\CVScale}{\begin{picture}(0,0)%
+   \ifnum#1=1
+    \CVRule{24.5}{43.64601}{260.00502}%
+   \else
+    \CVPlain{24.5}{28.59749}{4.3}{R}{\csname CVUser@1\endcsname}%
+    \CVRight{284.503}{28.59749}{4.3}{R}{#1/5}%
+    \CVRule{24.5}{31.09749}{260.003}%
+   \fi
+   #2%
+   \ifnum#1=1\CVCenter{154.504}{384}{4.3}{R}{1/5}\fi
+  \end{picture}}}}%
+ \null\ifnum#1<5\newpage\fi}
+\NewDocumentEnvironment{CVpage}{m+b}{%
+ \ifCVLetter
+  \begingroup\let\CVLine\CVSaveLine\let\CVRule\@gobblethree#2\endgroup
+  \ifnum#1=4\CVRenderLetter\fi
+ \else
+  \AddToShipoutPictureFG*{\AtPageUpperLeft{\setlength{\unitlength}{1bp}%
+   \put(\CVOffsetX,\CVOffsetY){\scalebox{\CVScale}{\begin{picture}(0,0)%
+    \ifnum#1>1\put(-0.00015,-0.00047){\begin{picture}(0,0)#2\end{picture}}%
+    \else#2\fi
+   \end{picture}}}}}%
+  \null\ifnum#1<4\newpage\fi
+ \fi
+}{}
