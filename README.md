@@ -22,6 +22,8 @@ Add `@article`, `@inproceedings`, or other published records to the bibliography
 
 ## Build
 
-Install a TeX distribution with LuaLaTeX, BibTeX, `latexmk`, and TeX Gyre Termes. Run `make` to build `letter.pdf`. In an editor, choose `main.tex` as the root and build with `latexmk`. The included `.latexmkrc` selects LuaLaTeX.
+Install a TeX distribution with LuaLaTeX, BibTeX, `latexmk`, and TeX Gyre Termes. Install `uv`, then run `make` to build the tagged `letter.pdf` with the original print layout. In an editor, choose `main.tex` as the root and build with `latexmk`. The included `.latexmkrc` selects LuaLaTeX.
+
+Each section gets a bookmark. Headings, lists, and links follow the source reading order, and screen readers skip decorative rules and running page numbers. To check the PDF, run `verapdf --flavour ua2 letter.pdf`. XeTeX provides an untagged editor preview.
 
 The bundled typefaces are in [fonts/](fonts/). LuaLaTeX uses TeX Gyre Termes for missing glyphs. The LaTeX and BibTeX styles are in [template/](template/).

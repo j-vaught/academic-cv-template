@@ -1,10 +1,17 @@
 % !TeX program = lualatex
+% Older XeTeX editors can preview the entries. LuaLaTeX builds the tagged PDF.
+\ifdefined\luatexversion
+  \ifdefined\CVPrintLayout\else
+    \DocumentMetadata{lang=en-US,pdfstandard=ua-2,tagging=on}
+    \def\CVTaggedBuild{}
+  \fi
+\fi
 \documentclass[letterpaper]{article}
 \usepackage{template/academic-cv}
 
 % Use the same spelling in the BibTeX author field to highlight your name.
 \cvname{John}{Doe}
-\hypersetup{pdftitle={\CVName{} — Academic CV},pdfauthor={\CVName}}
+\hypersetup{pdftitle={\CVName{} — Academic CV},pdfauthor={\CVName},pdfdisplaydoctitle=true}
 
 \begin{document}
 \thispagestyle{cvopening}

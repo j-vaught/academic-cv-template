@@ -51,12 +51,55 @@
   \interlinepenalty=10000\relax
 }
 
+% A hanging section label is a heading. The underlying LaTeX list supplies
+% the margins only. Reserve list semantics for the actual bullet points.
+\newcounter{CVBookmark}
+\newif\ifCVGroupBullets
+\ifdefined\CVTaggedBuild
+  \let\CVTags\@firstofone
+  \NewTaggingSocketPlug{block/list/label}{cv-heading}{%
+    \tagstructbegin{tag=Div}\tagmcbegin{artifact}#2\tagmcend\tagstructend
+    \tagstructbegin{tag=Div}%
+  }
+  \ExplSyntaxOn
+  \cs_new_protected:Npn \CVSectionTags {
+    \cs_set:Npn \__block_list_begin: {\tagstructbegin{tag=Sect}}
+    \def\LItag{Div}
+    \def\LBody{Div}
+    \AssignTaggingSocketPlug{block/list/label}{cv-heading}
+  }
+  % Keyboard focus and the reading order use the same visible link label.
+  \AddToHookWithArguments{cmd/hyper@linkurl/before}{\def\CVLinkText{#1}}
+  \NewSocketPlug{hyp/link/URI/Contents}{cv-text}{
+    \pdfstringdef\CVLinkContents{\CVLinkText}
+    \pdfannot_dict_put:nne {link/URI}{Contents}{(\CVLinkContents)}
+  }
+  \AssignSocketPlug{hyp/link/URI/Contents}{cv-text}
+  \cs_new:Npn \CVCurrentStructure {\tag_get:n{struct_num}}
+  \ExplSyntaxOff
+  \newcommand{\CVMarked}[2]{\tagstructbegin{tag=#1}\tagmcbegin{tag=#1}#2\tagmcend\tagstructend}
+  % A long role may cross layout boxes. Parent all its bullets to the same L.
+  \newcount\CVBulletParent
+  \newcommand{\CVBeginBullet}{%
+    \ifCVGroupBullets\else
+      \tagstructbegin{tag=L,attribute-class=itemize}%
+      \global\CVBulletParent=\CVCurrentStructure\relax
+      \tagstructend\global\CVGroupBulletstrue
+    \fi
+    \tagstructbegin{tag=LI,parent=\the\CVBulletParent}\tagpdfparaOff}
+\else
+  \let\CVTags\@gobble
+  \newcommand{\CVMarked}[2]{#2}
+\fi
+
 % Keep a section on one page if it fits. Unbox oversized sections so LaTeX
 % can still use the ordinary breakpoints between entries as the CV grows.
+\newif\ifCVFirstEntry
 \newsavebox{\CVSectionBox}
 \newcommand{\CVSection}[2]{%
   \par\addvspace{9bp}%
   \setbox\CVSectionBox=\vbox{%
+    \CVTags{\CVSectionTags}%
     \begin{list}{}{%
       \setlength{\leftmargin}{106.95bp}%
       \setlength{\labelwidth}{102.95bp}%
@@ -65,9 +108,12 @@
       \setlength{\partopsep}{0pt}%
       \setlength{\parsep}{0pt}%
       \setlength{\itemsep}{0pt}%
-      \renewcommand{\makelabel}[1]{\parbox[t]{\labelwidth}{\raggedright\bfseries\strut##1}}%
+      \renewcommand{\makelabel}[1]{%
+        \parbox[t]{\labelwidth}{%
+          \CVTags{\tagpdfsetup{para/tag=H1}}\raggedright\bfseries\strut
+          \stepcounter{CVBookmark}\pdfbookmark[0]{#1}{cv-section-\arabic{CVBookmark}}##1}}%
     }%
-      \item[#1] #2%
+      \item[#1]\global\CVGroupBulletsfalse\global\CVFirstEntrytrue #2%
     \end{list}%
   }%
   \nointerlineskip
@@ -81,6 +127,7 @@
 
 % Keep one short entry together while allowing the surrounding section to flow.
 \newcommand{\CVEntry}[1]{%
+  \global\CVFirstEntryfalse\global\CVGroupBulletsfalse
   \par\noindent\parbox[t]{\linewidth}{\raggedright#1}\par
 }
 \newcommand{\CVGap}[1][8bp]{\par\addvspace{#1}}
@@ -88,6 +135,7 @@
 % Give the right column its natural width up to 45 percent of the row.
 \newlength{\CVRightWidth}
 \newcommand{\CVRow}[2]{%
+  \global\CVFirstEntryfalse\global\CVGroupBulletsfalse
   \par\begingroup
     \settowidth{\CVRightWidth}{#2}%
     \ifdim\CVRightWidth>.45\linewidth\setlength{\CVRightWidth}{.45\linewidth}\fi
@@ -98,19 +146,33 @@
   \endgroup
 }
 \newcommand{\CVBullet}[1]{%
-  \par\noindent\hspace*{12bp}\makebox[10bp][l]{•}%
-  \parbox[t]{\dimexpr\linewidth-22bp\relax}{\raggedright\strut#1}\par
+  \global\CVFirstEntryfalse
+  \par\CVTags{\CVBeginBullet}%
+  \noindent\hspace*{12bp}\makebox[10bp][l]{\CVMarked{Lbl}{•}}%
+  \CVTags{\tagstructbegin{tag=LBody}}%
+  \parbox[t]{\dimexpr\linewidth-22bp\relax}{\raggedright\strut#1}%
+  \CVTags{\tagstructend}\par\CVTags{\tagpdfparaOn\tagstructend}%
 }
 
 \newcommand{\CVContact}[2]{%
   \vspace*{2bp}%
   \noindent
-  \parbox[t]{.51\textwidth}{\raggedright\textbf{Office Address}\\#1}%
+  \parbox[t]{.51\textwidth}{\raggedright
+    \CVTags{\tagpdfsetup{para/tag=H1}}\textbf{Office Address}\\%
+    \CVTags{\tagpdfsetup{para/tag=P}}#1}%
   \hfill
-  \parbox[t]{.47\textwidth}{\raggedleft\textbf{Contact Information}\\#2}%
+  \parbox[t]{.47\textwidth}{\raggedleft
+    \CVTags{\tagpdfsetup{para/tag=H1}}\textbf{Contact Information}\\%
+    \CVTags{\tagpdfsetup{para/tag=P}}#2}%
   \par\vskip24bp\relax
 }
 
+% Register the name before the contact columns and ship the same visible box
+% in the first-page header. The running names, rules, and page counts are artifacts.
+\newsavebox{\CVTitleBox}
+\AtBeginDocument{%
+  \setbox\CVTitleBox=\hbox{\fontsize{19.8bp}{23bp}\selectfont\strut\CVMarked{Title}{\CVName}}%
+}
 \newcommand{\CVHeaderRule}{\color{CVInk}\hrule height 1.98bp width \textwidth}
 \newcommand{\ps@cv}{%
   \def\@oddhead{\vbox to \headheight{%
@@ -128,7 +190,7 @@
   \def\@oddhead{\vbox to \headheight{%
     \vskip6bp
     \hbox to \textwidth{\hfil\color{CVInk}\normalfont
-      \fontsize{19.8bp}{23bp}\selectfont\strut\CVName\hfil}%
+      \box\CVTitleBox\hfil}%
     \vfil
     \CVHeaderRule
   }}%
@@ -291,10 +353,10 @@
 
 % CV entries.
 \NewDocumentEnvironment{cvsection}{m +b}{\CVSection{#1}{#2}}{}
-\newcommand{\cvnext}[1][8bp]{\if@newlist\else\CVGap[#1]\fi}
+\newcommand{\cvnext}[1][8bp]{\ifCVFirstEntry\else\CVGap[#1]\fi}
 % Keep a heading and at least the next short record together when possible.
 \newcommand{\cvcompact}[1]{%
-  \if@newlist\CVEntry{\strut#1\strut}\par\nobreak
+  \ifCVFirstEntry\CVEntry{\strut#1\strut}\par\nobreak
   \else\CVGap\CVEntry{#1}\fi}
 \newcommand{\cvname}[2]{\def\CVName{#1 #2}\def\cvbibowner{#2, #1}}
 \newcommand{\cvemail}[1]{\href{mailto:#1}{#1}}
@@ -373,7 +435,7 @@
 \NewDocumentCommand \cvstudent {m m m} {
   \tl_if_empty:NTF \l__cv_student_group_tl
     {\CVRow{#1}{\textit{\cvdates{#2}{#3}}}}
-    {\CVEntry{\textbf{\l__cv_student_group_tl}\par\CVRow{#1}{\textit{\cvdates{#2}{#3}}}}
+    {\CVEntry{\CVTags{\tagpdfsetup{para/tag=H2}}\textbf{\l__cv_student_group_tl}\par\CVTags{\tagpdfsetup{para/tag=P}}\CVRow{#1}{\textit{\cvdates{#2}{#3}}}}
      \tl_clear:N \l__cv_student_group_tl}
 }
 \NewDocumentCommand \cvaward {m m m} {\cvcompact{\textbf{#2},~#3,~\cvdate{#1}.}}
