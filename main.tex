@@ -1,0 +1,123 @@
+% !TeX program = lualatex
+\documentclass[letterpaper]{article}
+\usepackage{cv-entries}
+\usepackage{cv-publications}
+
+% Use the same spelling in the BibTeX author field to highlight your name.
+\cvname{John}{Doe}
+\hypersetup{pdftitle={\CVName{} — Academic CV},pdfauthor={\CVName}}
+
+\begin{document}
+\thispagestyle{cvopening}
+\CVContact
+  {Example University \\
+   Department of Mechanical Engineering \\
+   Engineering Hall, Room 214 \\
+   100 College Way, Example City, MA 00000}
+  {\cvemail{john.doe@example.org} \\
+   (202) 555-0147 \\
+   \cvweb{example.org/john-doe} \\
+   \cvweb{example.org/john-doe/code}}
+
+\begin{cvsection}{Education}
+\cvdegree[expected, advisors={Mira Ellis}]
+  {2027-05}{Ph.D. in Mechanical Engineering}
+  {Example University}{Example City, MA}
+
+\cvdegree
+  {2023-05}{B.S. in Mechanical Engineering}
+  {Example Institute of Technology}{Example City, MA}
+\end{cvsection}
+
+\begin{cvsection}{Research Interest}
+\cvinterest{Heat transfer in buildings and thermal energy storage.}
+\cvinterest{Experimental design and uncertainty in temperature measurements.}
+\end{cvsection}
+
+\begin{cvsection}{Research Experience}
+\cvposition[advisor=Dr. Mira Ellis]
+  {2023-09}{present}{Graduate Research Assistant}
+  {Building Energy Laboratory}{Example University}{
+    \item Measure how insulation thickness changes heat loss from a thermal storage tank.
+    \item Compare predictions from a heat-transfer model with measurements from repeated cooling tests.
+  }
+
+\cvposition[pi=Dr. Robin Vale]
+  {2022-06}{2023-05}{Undergraduate Research Assistant}
+  {Thermal Measurements Group}{Example Institute of Technology}{
+    \item Calibrated a thermocouple array and measured sensor drift over repeated heating cycles.
+  }
+\end{cvsection}
+
+\begin{cvsection}{Published Publications}
+\cvpapers{published}
+\end{cvsection}
+
+\begin{cvsection}{Manuscripts}
+\cvpapers{manuscripts}
+\end{cvsection}
+
+\begin{cvsection}{Open-Source Software}
+\cvsoftware{Thermal Log Reader}
+  {Converts temperature logger exports to a common format and flags gaps in sampling.}
+\end{cvsection}
+
+\begin{cvsection}{Grants}
+\cvgrant[year=2025, issuer=Example University]
+  {Graduate Research Grant}
+  {Received \$2,000 to instrument a thermal storage test rig.}
+\end{cvsection}
+
+\begin{cvsection}{Awards}
+\cvaward{2024}{Graduate Teaching Award}
+  {Department of Mechanical Engineering, Example University}
+\end{cvsection}
+
+\begin{cvsection}{Teaching Experience}
+\cvteaching{Fall 2024}{ME 310}{Heat Transfer}
+  {Graduate Teaching Assistant}{Example University}{
+    \item Taught laboratory sections on conduction and convection.
+    \item Wrote a calibration exercise and assessed student lab reports.
+  }
+\end{cvsection}
+
+\begin{cvsection}{Mentoring and Advising}
+\cvstudentgroup{Undergraduate students}
+\cvstudent{Taylor Lane}{2024}{2025}
+
+\cvstudentgroup{Graduate students}
+\cvstudent{Cameron Hart}{2025}{present}
+\end{cvsection}
+
+\begin{cvsection}{Industry Experience}
+\cvposition
+  {2022-05}{2022-08}{Thermal Engineering Intern}
+  {Example Energy Systems}{Example City, MA}{
+    \item Tested heat exchangers and documented how coolant flow affected operating temperature.
+  }
+\end{cvsection}
+
+\begin{cvsection}{Leadership and Service}
+\cvleadership{2024}{2025}{Secretary}
+  {Mechanical Engineering Graduate Council, Example University}
+\end{cvsection}
+
+\begin{cvsection}{Peer Review}
+\cvtext{Example Conference on Building Energy.}
+\end{cvsection}
+
+\begin{cvsection}{Professional Memberships}
+\cvmemberships{Example Society for Thermal Science}
+\end{cvsection}
+
+\begin{cvsection}{Skills}
+\cvskill{Experimental methods}{Thermocouple calibration, calorimetry, uncertainty analysis}
+\cvskill{Software}{Python, MATLAB, Git}
+\end{cvsection}
+
+% Optional. Include only credentials appropriate for a public CV.
+\begin{cvsection}{Security}
+\cvtext{Completed research data security training at Example University in 2025.}
+\end{cvsection}
+
+\end{document}

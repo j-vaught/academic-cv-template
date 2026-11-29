@@ -17,3 +17,4 @@ dist/
 *.run.xml
 *.synctex.gz
 *.toc
+.cv-build-*/

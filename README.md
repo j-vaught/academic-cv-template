@@ -1,44 +1,37 @@
-# MIT-Style Academic CV — Sample No. 1
+# Academic CV Template
 
-This independent XeLaTeX template recreates Claudio V. Di Leo’s layout from Sample CV #1 in the MIT Career Handbook. The default is US Letter (8.5 × 11 inches) with approximately 11.9 pt body text. Preview the five-page [Letter version](letter.pdf) or the four-page [Legal version](legal.pdf).
+A US Letter LaTeX CV with a centered name, a ruled header, and separate columns for office address and contact information. Subsequent pages carry the name and page count. The two-page John Doe example includes 16 sections with fictional entries.
 
-## Compile
+[Preview the letter-size CV](letter.pdf) · [Download the latest release](https://github.com/j-vaught/academic-cv-template/releases/latest)
 
-Requires a LaTeX installation with XeLaTeX, fontspec, geometry, eso-pic, graphicx, and xcolor. No Python or separate font installation is needed.
+## Make it yours
 
-1. Unzip this folder. Keep its source and font files together.
-2. Open a terminal in this folder and run:
-
-```sh
-xelatex cv.tex
-```
-
-The result is `cv.pdf`. In a LaTeX editor, open `cv.tex` and select XeLaTeX as the compiler.
-
-## Edit
-
-Edit the readable text in `cv.tex`. Keep the numeric IDs in each `\CVLine` command. The home-address block stays right-aligned.
-
-This is a fixed-layout reproduction. Lines do not automatically wrap or move following sections. Keep replacements close to the original length. To add lines or change section spacing, adjust the coordinates in `layout.tex`, including the Letter page positions at the end.
-
-## Paper size
-
-Change the first setting in `cv.tex`:
+Choose **Use this template** on GitHub or download the source archive from a release. Edit [main.tex](main.tex) to replace John Doe’s name, office address, and contact details. Each entry is a single LaTeX command. Copy an entry to add another, move its full command to reorder it, or remove an entire `cvsection` you do not need. The file [references.bib](references.bib) holds the publications and manuscripts.
 
 ```tex
-\providecommand{\CVPaper}{letterpaper} % or legalpaper
+\cvposition[advisor=Dr. Mira Ellis]
+  {2023-09}{present}{Graduate Research Assistant}
+  {Building Energy Laboratory}{Example University}{
+    \item Measure heat loss from a thermal storage tank.
+  }
 ```
 
-Letter uses five pages with slightly tighter line spacing. Legal uses four pages at the matched MIT scale. Both retain the same text width, side margins, and font size.
+Enter dates as a year, `YYYY-MM`, or an academic term such as `Fall 2024`. Enter `present` for a current role. The template abbreviates months and prints `Pres.` automatically. A section that fits on a page stays together. Longer sections can break between entries.
 
-## Files
+## Papers
 
-- `cv.tex`: edit your text here; this is the main document.
-- `mitcv.sty`: rendering and paper-size settings.
-- `layout.tex`: detailed matching data and Letter page positions.
-- `ClaudioSourceTimes-*.otf`: the three required font subsets; keep them beside `cv.tex`. They may not contain every character needed for other languages.
-- `letter.pdf`, `legal.pdf`: compiled examples.
+Add `@article`, `@inproceedings`, or other published records to the bibliography. Use `@unpublished` for manuscripts. List authors as `Family, Given` and separate them with `and`. The template prints initials and highlights the name set with `\cvname`. Papers appear in bibliography-file order within their sections. To choose a subset or a different order, pass the keys to the section command, for example `\cvpapers[Doe2025HeatLoss]{published}`.
 
-## Source
+## Build
 
-The reconstruction right-aligns the home-address heading and retains the original notices in the embedded font subsets. [Sample CV #1, MIT Career Advising & Professional Development](https://capd.mit.edu/wp-content/uploads/sites/123/2021/07/Sample-CVs-from-MIT-Career-Handbook.pdf).
+Install a TeX distribution with LuaLaTeX, BibTeX, `latexmk`, and TeX Gyre Termes. Keep the three bundled font files beside `main.tex`. From the repository root, run
+
+```sh
+make
+```
+
+The output is `letter.pdf`. In an editor, choose `main.tex` as the root and build with `latexmk`. The included `.latexmkrc` selects LuaLaTeX. LuaLaTeX uses the same three font faces as the letter design, with TeX Gyre Termes for missing glyphs. The `cv.tex` file remains available as an entry point for existing checkouts.
+
+## Design reference
+
+The header and two-column layout follow Sample CV #1 in the MIT Career Handbook. The example entries are fictional. Original notices are retained in the bundled font files. [MIT Career Advising & Professional Development sample CVs](https://capd.mit.edu/wp-content/uploads/sites/123/2021/07/Sample-CVs-from-MIT-Career-Handbook.pdf).
